@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BFS Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="app-wrapper">
+
+    <header>
+      <div class="header-left">
+        <div class="logo-block">
+          <span class="logo-bracket">[</span>
+          <span class="logo-text">BFS</span>
+          <span class="logo-bracket">]</span>
+        </div>
+        <div class="header-sub">BREADTH-FIRST SEARCH // VISUAL DEBUGGER v2.1</div>
+      </div>
+      <div class="header-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">IDLE</span>
+      </div>
+    </header>
+
+    <main class="main-grid">
+
+      <!-- LEFT: Graph Canvas -->
+      <section class="panel panel-graph">
+        <div class="panel-title">
+          <span class="panel-label">GRAPH_CANVAS</span>
+          <div class="panel-actions">
+            <button class="btn-ghost" id="btnRandom" title="Randomize Graph">⟳ RANDOMIZE</button>
+            <select id="presetSelect" class="select-ghost">
+              <option value="simple">SIMPLE (6 nodes)</option>
+              <option value="medium" selected>MEDIUM (9 nodes)</option>
+              <option value="complex">COMPLEX (12 nodes)</option>
+            </select>
+          </div>
+        </div>
+        <div class="canvas-container">
+          <canvas id="graphCanvas"></canvas>
+          <div class="canvas-hint" id="canvasHint">▶ CLICK A NODE TO BEGIN BFS</div>
+        </div>
+        <div class="graph-legend">
+          <div class="legend-item"><span class="legend-dot dot-unvisited"></span>UNVISITED</div>
+          <div class="legend-item"><span class="legend-dot dot-queued"></span>IN QUEUE</div>
+          <div class="legend-item"><span class="legend-dot dot-current"></span>CURRENT</div>
+          <div class="legend-item"><span class="legend-dot dot-visited"></span>VISITED</div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Info Panels -->
+      <aside class="right-column">
+
+        <!-- Queue Visualizer -->
+        <div class="panel panel-queue">
+          <div class="panel-title"><span class="panel-label">QUEUE_STATE</span><span class="panel-tag">FIFO</span></div>
+          <div class="queue-display" id="queueDisplay">
+            <div class="queue-empty">— EMPTY —</div>
+          </div>
+          <div class="queue-meta">
+            <span>FRONT <span class="accent">◀</span></span>
+            <span><span class="accent">▶</span> REAR</span>
+          </div>
+        </div>
+
+        <!-- Visited Set -->
+        <div class="panel panel-visited">
+          <div class="panel-title"><span class="panel-label">VISITED_SET</span></div>
+          <div class="visited-display" id="visitedDisplay">
+            <span class="visited-empty">∅</span>
+          </div>
+        </div>
+
+        <!-- Step Log -->
+        <div class="panel panel-log">
+          <div class="panel-title">
+            <span class="panel-label">STEP_LOG</span>
+            <button class="btn-ghost btn-tiny" id="btnClearLog">CLEAR</button>
+          </div>
+          <div class="log-container" id="logContainer">
+            <div class="log-entry log-info">
+              <span class="log-icon">ℹ</span>
+              <span>Select a start node to begin BFS traversal.</span>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+
+    <!-- Controls Bar -->
+    <footer class="controls-bar">
+      <div class="controls-left">
+        <button class="ctrl-btn" id="btnStep" title="Step Forward">
+          <span>▶|</span> STEP
+        </button>
+        <button class="ctrl-btn ctrl-primary" id="btnPlay" title="Play/Pause">
+          <span id="playIcon">▶▶</span> <span id="playLabel">PLAY</span>
+        </button>
+        <button class="ctrl-btn" id="btnReset" title="Reset">
+          <span>↺</span> RESET
+        </button>
+      </div>
+      <div class="controls-center">
+        <label class="speed-label">SPEED</label>
+        <input type="range" id="speedSlider" min="1" max="10" value="5" class="speed-slider" />
+        <span class="speed-val" id="speedVal">5</span>
+      </div>
+      <div class="controls-right">
+        <div class="algo-info">
+          <div class="algo-stat"><span class="stat-label">NODES VISITED</span><span class="stat-val" id="statVisited">0</span></div>
+          <div class="algo-stat"><span class="stat-label">STEPS TAKEN</span><span class="stat-val" id="statSteps">0</span></div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- BFS Pseudocode overlay -->
+  <div class="pseudo-panel">
+    <div class="pseudo-title">PSEUDOCODE</div>
+    <pre class="pseudo-code" id="pseudoCode">
+<span id="pc0" class="pc-line">BFS(G, start):</span>
+<span id="pc1" class="pc-line">  queue ← [start]</span>
+<span id="pc2" class="pc-line">  visited ← {start}</span>
+<span id="pc3" class="pc-line">  while queue ≠ ∅:</span>
+<span id="pc4" class="pc-line">    node ← queue.dequeue()</span>
+<span id="pc5" class="pc-line">    for each neighbor of node:</span>
+<span id="pc6" class="pc-line">      if neighbor ∉ visited:</span>
+<span id="pc7" class="pc-line">        visited.add(neighbor)</span>
+<span id="pc8" class="pc-line">        queue.enqueue(neighbor)</span></pre>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
